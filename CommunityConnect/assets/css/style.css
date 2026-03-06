@@ -76,7 +76,8 @@ h6 {
 /* Utilities & Global Styles */
 .card {
     background: linear-gradient(135deg, #f8fafc, #ffffff) !important;
-    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border: 1px solid rgba(37, 99, 235, 0.2) !important;
+    /* Subtle blue border */
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -89,7 +90,8 @@ h6 {
 
 [data-bs-theme="dark"] .card {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5) !important;
-    background-color: var(--cc-surface);
+    background: #0f172a !important;
+    /* Forces black background per request */
     border: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
@@ -129,15 +131,68 @@ h6 {
 .cc-navbar .nav-link,
 .cc-navbar .navbar-brand {
     color: rgba(255, 255, 255, 0.9) !important;
+    z-index: 1;
 }
 
-.cc-navbar .nav-link:hover,
-.cc-navbar .nav-link.active {
-    color: #fff !important;
+/* Ensure App Icon (which has text-primary) is visible on the blue light-mode navbar */
+.cc-navbar .navbar-brand i.text-primary {
+    color: #ffffff !important;
 }
 
+/* Nav Link Clip-Path Fill Animation */
+.cc-navbar .navbar-nav .nav-link {
+    position: relative;
+    overflow: hidden;
+    padding: 0.5rem 1rem !important;
+    border-radius: 0.5rem;
+    transition: color 1.2s ease-out;
+    /* Slow color fade out */
+    z-index: 1;
+}
+
+.cc-navbar .navbar-nav .nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: -1;
+    transition: clip-path 1.2s ease-out;
+    /* Slow fill un-fill match */
+    clip-path: circle(0% at 0% 0%);
+}
+
+.cc-navbar .navbar-nav .nav-link:hover::before,
+.cc-navbar .navbar-nav .nav-link.active::before,
+.cc-navbar .navbar-nav .nav-link.animating-out::before {
+    clip-path: circle(150% at 0% 0%);
+    transition: clip-path 1.2s ease-out;
+    /* Match fill in speed exactly */
+}
+
+.cc-navbar .navbar-nav .nav-link.animating-out {
+    color: var(--primary-color) !important;
+}
+
+.cc-navbar .navbar-nav .nav-link:hover,
+.cc-navbar .navbar-nav .nav-link.active {
+    color: var(--primary-color) !important;
+    /* Text becomes blue */
+    transition: color 1.2s ease-out;
+    /* Match slow color fade in */
+}
+
+/* Utility to disable transition temporarily */
+.cc-navbar .navbar-nav .nav-link.no-transition,
+.cc-navbar .navbar-nav .nav-link.no-transition::before {
+    transition: none !important;
+}
+
+/* Remove default underline effect */
 .cc-navbar .navbar-nav .nav-link::after {
-    background-color: #fff;
+    display: none !important;
 }
 
 .cc-navbar.scrolled {
@@ -152,19 +207,30 @@ h6 {
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+[data-bs-theme="dark"] .cc-navbar .navbar-brand i.text-primary {
+    color: var(--primary-color) !important;
+    /* Retain blue icon in dark mode */
+}
+
 [data-bs-theme="dark"] .cc-navbar .nav-link,
 [data-bs-theme="dark"] .cc-navbar .navbar-brand {
     color: rgba(255, 255, 255, 0.9) !important;
 }
 
+/* Dark Mode Nav Link Fill */
+[data-bs-theme="dark"] .cc-navbar .navbar-nav .nav-link::before {
+    background-color: rgba(255, 255, 255, 0.1);
+    /* Subtle white fill for dark mode */
+}
+
 [data-bs-theme="dark"] .cc-navbar .nav-link:hover,
 [data-bs-theme="dark"] .cc-navbar .nav-link.active {
     color: #fff !important;
+    /* Keep text white in dark mode on fill */
 }
 
 [data-bs-theme="dark"] .cc-navbar .navbar-nav .nav-link::after {
-    background-color: #3b82f6;
-    /* Uses the lighter dark-mode primary color */
+    display: none !important;
 }
 
 [data-bs-theme="dark"] .cc-navbar.scrolled {
@@ -181,6 +247,23 @@ h6 {
     transition: color var(--transition-speed);
     position: relative;
     padding-bottom: 0.25rem !important;
+}
+
+/* Ensure mobile menu action buttons have spacing */
+@media (max-width: 991.98px) {
+    .navbar-nav .nav-item {
+        margin-bottom: 0.5rem;
+        /* Adds spacing between each link so backgrounds don't merge */
+    }
+
+    #navbarNav .d-flex.align-items-center {
+        gap: 1.5rem !important;
+        /* Forces a wider gap between theme toggle and Report button on mobile */
+        margin-top: 1.5rem !important;
+        /* Adds top margin from the nav links */
+        margin-bottom: 1rem !important;
+        /* Adds bottom margin from the edge of the menu */
+    }
 }
 
 .navbar-nav .nav-link:hover,
@@ -222,7 +305,7 @@ h6 {
 }
 
 [data-bs-theme="dark"] .navbar-toggler-icon {
-    filter: invert(1) grayscale(100%) brightness(200%);
+    filter: none;
 }
 
 /* ==========================================================================
@@ -235,12 +318,104 @@ h6 {
     font-weight: 600;
     transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.cc-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--primary-hover), #4338ca);
+    /* Slightly darker/different shade of blue for filling */
+    z-index: -1;
+    transition: clip-path 0.8s ease-out;
+    clip-path: circle(0% at 0% 0%);
+    border-radius: inherit;
+}
+
+.cc-btn-primary:hover::before {
+    clip-path: circle(150% at 0% 0%);
 }
 
 .cc-btn-primary:hover {
-    background: linear-gradient(135deg, var(--primary-hover), #4338ca);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 10px 25px -3px rgba(37, 99, 235, 0.4), 0 4px 10px -2px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* ==========================================================================
+   5. Custom Filter & Clear Buttons (Fill Animation)
+   ========================================================================== */
+
+.cc-filter-btn {
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+    font-weight: 500;
+    background: transparent !important;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.cc-filter-btn::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--primary-color), #4f46e5);
+    z-index: -1;
+    transition: clip-path 0.8s ease-out;
+    clip-path: circle(0% at 0% 0%);
+    border-radius: inherit;
+}
+
+.cc-filter-btn:hover::before,
+.cc-filter-btn.active::before {
+    clip-path: circle(150% at 0% 0%);
+}
+
+.cc-filter-btn:hover,
+.cc-filter-btn.active {
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+
+.cc-clear-btn {
+    background: transparent !important;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s;
+}
+
+.cc-clear-btn::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--primary-color), #4f46e5);
+    z-index: -1;
+    transition: clip-path 0.8s ease-out;
+    clip-path: circle(0% at 0% 0%);
+    border-radius: inherit;
+}
+
+.cc-clear-btn.animating-fill::before {
+    clip-path: circle(150% at 0% 0%);
+}
+
+.cc-clear-btn.animating-fill {
+    color: #ffffff !important;
+    border-color: transparent !important;
 }
 
 .cc-btn-outline {
@@ -453,13 +628,23 @@ h6 {
     }
 
     .cc-floating-card {
-        display: none !important;
+        display: flex !important;
+        position: relative !important;
+        top: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        margin: 1rem auto !important;
     }
 
     .cc-hero-img {
         transform: none;
         border-width: 5px;
         margin-top: 2rem;
+    }
+
+    .cc-hero-image-wrapper {
+        min-height: auto;
     }
 
     .cc-hero-image-wrapper:hover .cc-hero-img {
@@ -481,13 +666,55 @@ h6 {
     background: linear-gradient(145deg, #dbeafe, #bfdbfe) !important;
     transform: translateY(0);
     box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.1), 0 4px 6px -4px rgba(37, 99, 235, 0.05) !important;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.cc-stat-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--primary-color), #4f46e5);
+    /* the requested blue fill */
+    z-index: -1;
+    transition: clip-path 0.8s ease-out;
+    clip-path: circle(0% at 0% 0%);
+    border-radius: inherit;
+}
+
+.cc-stat-card:hover::before {
+    clip-path: circle(150% at 0% 0%);
 }
 
 .cc-stat-card:hover {
     transform: translateY(-12px);
     box-shadow: 0 45px 80px -10px rgba(37, 99, 235, 0.6), 0 20px 30px -5px rgba(37, 99, 235, 0.4) !important;
-    background: linear-gradient(145deg, #bfdbfe, #93c5fd) !important;
-    border-color: rgba(37, 99, 235, 0.6) !important;
+    border-color: transparent !important;
+}
+
+/* Ensure text and icons contrast against the dark blue fill */
+.cc-stat-card:hover h2,
+.cc-stat-card:hover h4,
+.cc-stat-card:hover h5,
+.cc-stat-card:hover h6,
+.cc-stat-card:hover p,
+.cc-stat-card:hover div:not(.cc-icon-wrapper):not(.badge),
+.cc-stat-card:hover span,
+.cc-stat-card:hover small,
+.cc-stat-card:hover i {
+    color: #ffffff !important;
+    transition: color 0.3s ease;
+}
+
+.cc-stat-card:hover .cc-icon-wrapper,
+.cc-stat-card:hover .badge {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
 }
 
 .cc-icon-wrapper {
@@ -559,17 +786,31 @@ h6 {
 [data-bs-theme="dark"] .cc-stat-card {
     background: linear-gradient(145deg, #1e293b, #0f172a) !important;
     border: 1px solid rgba(255, 255, 255, 0.15) !important;
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.25), 0 10px 15px -5px rgba(59, 130, 246, 0.15) !important;
 }
 
 [data-bs-theme="dark"] .cc-stat-card:hover {
     background: #1e293b !important;
-    border-color: rgba(59, 130, 246, 0.6) !important;
+    border-color: rgba(59, 130, 246, 0.2) !important;
+    /* Kept very subtle so it doesn't conflict */
     box-shadow: 0 45px 80px -10px rgba(0, 0, 0, 0.9), 0 20px 40px -5px rgba(59, 130, 246, 0.4) !important;
 }
 
 [data-bs-theme="dark"] .text-dark {
     color: var(--text-dark) !important;
+}
+
+[data-bs-theme="dark"] .cc-filter-btn,
+[data-bs-theme="dark"] .cc-clear-btn {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+[data-bs-theme="dark"] .cc-filter-btn:hover,
+[data-bs-theme="dark"] .cc-filter-btn.active,
+[data-bs-theme="dark"] .cc-clear-btn.animating-fill {
+    border-color: transparent !important;
+    color: #ffffff !important;
 }
 
 [data-bs-theme="dark"] .form-control,
@@ -636,20 +877,68 @@ h6 {
     display: none;
 }
 
+/* Form Sections Background (To make pages feel less empty in light mode) */
+.cc-form-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    padding: 3rem 1.5rem;
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+}
+
+[data-bs-theme="dark"] .cc-form-section {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Specific Customization for Send Message / Form Container in Light Mode */
+.cc-form-container {
+    border: 1px solid var(--primary-color) !important;
+}
+
+.cc-form-container .form-control,
+.cc-form-container .form-select,
+.cc-form-container textarea,
+.cc-form-container input.border-0,
+.cc-form-container textarea.border-0 {
+    border: 1px solid #000000 !important;
+}
+
+[data-bs-theme="dark"] .cc-form-container {
+    background: #0f172a !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-bs-theme="dark"] .cc-form-container label,
+[data-bs-theme="dark"] .cc-form-container h1,
+[data-bs-theme="dark"] .cc-form-container h2,
+[data-bs-theme="dark"] .cc-form-container p {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
 /* Form Controls & Inputs (Global) */
 .form-control,
 .form-select,
 .input-group-text,
 textarea {
-    border: 1px solid rgba(0, 0, 0, 0.15) !important;
-    background-color: #ffffff;
+    border: 1px solid rgba(37, 99, 235, 0.2) !important;
+    /* Subtle blue border for inputs */
+    background-color: #f8fafc;
     color: var(--text-dark) !important;
     transition: all var(--transition-speed) ease;
 }
 
+/* Override any inline border-0 classes specifically for inputs */
+input.border-0,
+textarea.border-0,
+select.border-0 {
+    border: 1px solid rgba(37, 99, 235, 0.2) !important;
+}
+
 .form-control::placeholder,
 textarea::placeholder {
-    color: rgba(255, 255, 255, 0.6) !important;
+    color: rgba(0, 0, 0, 0.4) !important;
 }
 
 /* Ensure focus state stands out even more */
@@ -680,7 +969,222 @@ textarea:focus {
     box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.25) !important;
 }
 
+/* Ensure cc-form-container borders reset to dark mode styles */
+[data-bs-theme="dark"] .cc-form-container {
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+[data-bs-theme="dark"] .cc-form-container .form-control,
+[data-bs-theme="dark"] .cc-form-container .form-select,
+[data-bs-theme="dark"] .cc-form-container textarea,
+[data-bs-theme="dark"] .cc-form-container input.border-0,
+[data-bs-theme="dark"] .cc-form-container textarea.border-0 {
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
 [data-bs-theme="dark"] .form-control::placeholder,
 [data-bs-theme="dark"] textarea::placeholder {
     color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Global blue background for contact/primary sidebars */
+.bg-primary.text-white {
+    background: linear-gradient(135deg, var(--primary-color), #4f46e5) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Add default borders to containers holding forms/content in dark mode */
+[data-bs-theme="dark"] .card {
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ==========================================================================
+   Page Headers (Global Override)
+   ========================================================================== */
+.cc-page-header {
+    background: linear-gradient(135deg, var(--primary-color), #4f46e5) !important;
+    border-color: transparent !important;
+}
+
+.cc-page-header h1,
+.cc-page-header h2,
+.cc-page-header h3 {
+    color: #ffffff !important;
+}
+
+.cc-page-header p.text-muted,
+.cc-page-header .text-muted {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ==========================================================================
+   Floating Background Icons
+   ========================================================================== */
+.cc-floating-icons-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cc-floating-icon {
+    position: absolute;
+    opacity: 0.25;
+    /* Increased opacity so they are clearly visible in light mode */
+    z-index: 0;
+}
+
+[data-bs-theme="dark"] .cc-floating-icon {
+    opacity: 0.15;
+    /* Increased opacity for dark mode visibility */
+}
+
+/* Specific Icon Positioning & Timings */
+.icon-float-1 {
+    top: 10%;
+    left: 5%;
+    animation: floatPath1 25s infinite linear;
+    font-size: 8rem !important;
+}
+
+.icon-float-2 {
+    top: 60%;
+    left: 15%;
+    animation: floatPath2 28s infinite linear reverse;
+    font-size: 6rem !important;
+}
+
+.icon-float-3 {
+    top: 20%;
+    right: 10%;
+    animation: floatPath1 30s infinite linear;
+    font-size: 10rem !important;
+}
+
+.icon-float-4 {
+    top: 70%;
+    right: 5%;
+    animation: floatPath2 22s infinite linear reverse;
+    font-size: 7rem !important;
+}
+
+.icon-float-5 {
+    top: 40%;
+    left: 80%;
+    animation: floatPath1 26s infinite linear;
+    font-size: 5rem !important;
+}
+
+.icon-float-6 {
+    top: 80%;
+    left: 50%;
+    animation: floatPath2 35s infinite linear reverse;
+    font-size: 9rem !important;
+}
+
+.icon-float-7 {
+    top: 45%;
+    left: 8%;
+    animation: floatPath1 27s infinite linear reverse;
+    font-size: 6.5rem !important;
+}
+
+@keyframes floatPath1 {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) rotate(15deg) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) rotate(-10deg) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes floatPath2 {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    33% {
+        transform: translate(-40px, 30px) rotate(-15deg) scale(0.9);
+    }
+
+    66% {
+        transform: translate(20px, -40px) rotate(10deg) scale(1.1);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+.modal-content {
+    background: linear-gradient(135deg, #f8fafc, #ffffff);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.2) !important;
+}
+
+[data-bs-theme="dark"] .modal-content {
+    background: #0f172a !important;
+    /* Forces black background matching cards */
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5) !important;
+    color: var(--text-dark) !important;
+}
+
+[data-bs-theme="dark"] .modal-header,
+[data-bs-theme="dark"] .modal-footer {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-bs-theme="dark"] .modal-title {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-bs-theme="dark"] .modal-title.text-success {
+    color: #4ade80 !important;
+    /* Brighter success green for dark mode */
+}
+
+[data-bs-theme="dark"] .modal-title.text-danger {
+    color: #f87171 !important;
+    /* Brighter danger red for dark mode */
+}
+
+[data-bs-theme="dark"] .modal-body .text-muted {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+[data-bs-theme="dark"] .modal-body .bg-light {
+    background-color: #1e293b !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-bs-theme="dark"] .modal-body .bg-danger-subtle {
+    background-color: rgba(220, 38, 38, 0.2) !important;
+    color: #fca5a5 !important;
+}
+
+[data-bs-theme="dark"] .modal-body .text-danger {
+    color: #fca5a5 !important;
+}
+
+[data-bs-theme="dark"] .cc-modal-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
 }

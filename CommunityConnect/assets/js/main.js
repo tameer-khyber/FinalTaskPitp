@@ -213,13 +213,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.addEventListener('click', (e) => {
                     // Update active state
                     statusFilters.forEach(b => {
-                        b.classList.remove('btn-primary', 'active', 'cc-btn-primary', 'shadow-sm');
-                        b.classList.add('btn-outline-secondary');
+                        b.classList.remove('active', 'shadow-sm');
                     });
 
                     const target = e.currentTarget;
-                    target.classList.remove('btn-outline-secondary');
-                    target.classList.add('btn-primary', 'active', 'cc-btn-primary', 'shadow-sm');
+                    target.classList.add('active', 'shadow-sm');
 
                     currentStatus = target.getAttribute('data-status');
                     filterIssues();
@@ -235,15 +233,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (statusFilters.length > 0) {
                     statusFilters.forEach(b => {
-                        b.classList.remove('btn-primary', 'active', 'cc-btn-primary', 'shadow-sm');
-                        b.classList.add('btn-outline-secondary');
+                        b.classList.remove('active', 'shadow-sm');
                     });
-                    statusFilters[0].classList.remove('btn-outline-secondary');
-                    statusFilters[0].classList.add('btn-primary', 'active', 'cc-btn-primary', 'shadow-sm');
+                    statusFilters[0].classList.add('active', 'shadow-sm');
                 }
 
                 currentStatus = 'All';
                 filterIssues();
+
+                // Trigger the fill-and-empty animation for Clear Filters buttons
+                const emptyStateClearBtn = document.getElementById('emptyStateClearFiltersBtn');
+
+                clearFiltersBtn.classList.add('animating-fill');
+                if (emptyStateClearBtn) emptyStateClearBtn.classList.add('animating-fill');
+
+                setTimeout(() => {
+                    clearFiltersBtn.classList.remove('animating-fill');
+                    if (emptyStateClearBtn) emptyStateClearBtn.classList.remove('animating-fill');
+                }, 800); // 800ms matches the clip-path transition duration
             });
         }
     }
@@ -278,6 +285,79 @@ document.addEventListener('DOMContentLoaded', () => {
             htmlElement.setAttribute('data-bs-theme', newTheme);
             localStorage.setItem('cc-theme', newTheme);
         });
+    });
+});
+
+/**
+ * ============================================================================
+ * Cross-Page Navbar Fill Animation
+ * ============================================================================
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('.cc-navbar .nav-link');
+    if (!navLinks.length) return;
+
+    // Remove active class initially so we can animate it IN
+    const currentActiveLink = document.querySelector('.cc-navbar .nav-link.active');
+    if (currentActiveLink) {
+        currentActiveLink.classList.remove('active');
+    }
+
+    // Get the previous page path from localStorage or document referrer
+    const prevPath = localStorage.getItem('cc-prev-nav-path') || '';
+    const currentPath = window.location.pathname;
+
+    let previousLinkNode = null;
+    let targetLinkNode = null;
+
+    navLinks.forEach(link => {
+        const linkPath = new URL(link.href).pathname;
+
+        // Find which link matches the previous page
+        if (prevPath && linkPath === prevPath) {
+            previousLinkNode = link;
+        }
+
+        // Find which link matches the current page
+        if (link.href === window.location.href || linkPath === currentPath) {
+            targetLinkNode = link;
+        }
+
+        // On Click, store this as our "previous" path for the next page load
+        link.addEventListener('click', (e) => {
+            // If we're just clicking the same page, do nothing special
+            if (link.href === window.location.href) return;
+
+            localStorage.setItem('cc-prev-nav-path', currentPath);
+
+            // Provide instant visual feedback on the current page while the browser navigates
+            const activeLink = document.querySelector('.cc-navbar .nav-link.active');
+            if (activeLink && activeLink !== link) {
+                activeLink.classList.remove('active');
+            }
+            link.classList.add('active');
+        });
+    });
+
+    // Animate logic on brand new page load
+    requestAnimationFrame(() => {
+        // Force the previous link to instantly show as filled (no transition),
+        if (previousLinkNode && previousLinkNode !== targetLinkNode) {
+            previousLinkNode.classList.add('no-transition', 'animating-out');
+
+            // Force browser layout reflow so the 150% clip-path applies instantly
+            void previousLinkNode.offsetWidth;
+
+            // Remove classes so it smoothly transitions backwards from 150% to 0%
+            previousLinkNode.classList.remove('no-transition', 'animating-out');
+        }
+
+        // Trigger the slow fill animation on the current page's actual target link
+        if (targetLinkNode) {
+            setTimeout(() => {
+                targetLinkNode.classList.add('active');
+            }, 50);
+        }
     });
 });
 
