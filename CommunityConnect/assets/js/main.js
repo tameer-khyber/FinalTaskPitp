@@ -391,3 +391,49 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+/**
+ * ============================================================================
+ * Page Transition Animations
+ * ============================================================================
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    const wrapper = document.getElementById('cc-page-transition-wrapper');
+    if (!wrapper) return;
+
+    // Trigger Enter Animation smoothly right after paint
+    requestAnimationFrame(() => {
+        wrapper.classList.add('active');
+    });
+
+    // Intercept generic links for Exit Animation
+    const links = document.querySelectorAll('a[href]:not([target="_blank"]):not([href^="#"]):not([href^="mailto:"]):not([href^="tel:"])');
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            // Check if it's an internal link
+            const url = new URL(link.href, window.location.href);
+            if (url.origin === window.location.origin) {
+                // Ignore clicks if the link is meant to open a modal (like some Bootstrap buttons)
+                if (link.hasAttribute('data-bs-toggle') || link.classList.contains('cc-modal-close') || link.closest('.modal')) {
+                    return;
+                }
+
+                // Allow default if it's the exact same page path + hash (like simple anchor jumps)
+                if (url.pathname === window.location.pathname && url.hash !== '') {
+                    return;
+                }
+
+                e.preventDefault();
+
+                // Trigger Exit Animation
+                wrapper.classList.remove('active');
+                wrapper.classList.add('exit');
+
+                // Wait for the CSS transition (0.4s) before actually navigating
+                setTimeout(() => {
+                    window.location.href = link.href;
+                }, 400);
+            }
+        });
+    });
+});

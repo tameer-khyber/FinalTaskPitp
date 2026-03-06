@@ -45,129 +45,140 @@
         </div>
     </nav>
 
-    <!-- Page Header -->
-    <section class="bg-white py-5 cc-page-header border-bottom">
-        <div class="container text-center pt-4">
-            <h1 class="fw-bold mb-3">All Reported Issues</h1>
-            <p class="lead text-muted max-w-700 mx-auto">Browse existing complaints, track their status, or see what's
-                happening in your neighborhood.</p>
-        </div>
-    </section>
+    <!-- Page Transition Wrapper -->
+    <div id="cc-page-transition-wrapper" class="cc-page-transition-wrapper">
 
-    <!-- Filters & Search Toolbar -->
-    <section class="py-3 bg-white border-bottom shadow-sm sticky-top" style="top: 76px; z-index: 1020;">
-        <div class="container">
-            <div class="row g-3 justify-content-between align-items-center">
-                <div class="col-md-7 col-lg-6">
-                    <div class="input-group input-group-lg">
-                        <span class="input-group-text bg-light border-0 text-muted"><i class="bi bi-search"></i></span>
-                        <input type="text" id="searchInput" class="form-control bg-light border-0 fs-6"
-                            placeholder="Search by title or location...">
+        <!-- Page Header -->
+        <section class="bg-white py-5 cc-page-header border-bottom">
+            <div class="container text-center pt-4">
+                <h1 class="fw-bold mb-3">All Reported Issues</h1>
+                <p class="lead text-muted max-w-700 mx-auto">Browse existing complaints, track their status, or see
+                    what's
+                    happening in your neighborhood.</p>
+            </div>
+        </section>
+
+        <!-- Filters & Search Toolbar -->
+        <section class="py-3 bg-white border-bottom shadow-sm sticky-top" style="top: 76px; z-index: 1020;">
+            <div class="container">
+                <div class="row g-3 justify-content-between align-items-center">
+                    <div class="col-md-7 col-lg-6">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-light border-0 text-muted"><i
+                                    class="bi bi-search"></i></span>
+                            <input type="text" id="searchInput" class="form-control bg-light border-0 fs-6"
+                                placeholder="Search by title or location...">
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-5 col-lg-3">
-                    <div class="input-group input-group-lg">
-                        <span class="input-group-text bg-light border-0 text-muted"><i
-                                class="bi bi-funnel-fill"></i></span>
-                        <select id="categoryFilter" class="form-select bg-light border-0 fs-6">
-                            <option value="All">All Categories</option>
-                            <option value="Garbage">Garbage Overflow</option>
-                            <option value="Water">Water Leakage</option>
-                            <option value="Infrastructure">Infrastructure</option>
-                            <option value="Electricity">Electricity</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Issues Display -->
-    <section class="py-5 mb-5 min-vh-50">
-        <div class="container">
-            <!-- Status Filters -->
-            <div class="d-flex flex-wrap gap-3 mb-4 align-items-center justify-content-between reveal">
-                <div class="d-flex flex-wrap gap-2" id="statusFilterContainer">
-                    <button class="btn cc-filter-btn rounded-pill px-4 filter-status active shadow-sm"
-                        data-status="All">All Issues</button>
-                    <button class="btn cc-filter-btn rounded-pill px-4 filter-status shadow-sm"
-                        data-status="Pending">Pending</button>
-                    <button class="btn cc-filter-btn rounded-pill px-4 filter-status shadow-sm"
-                        data-status="In Progress">In Progress</button>
-                    <button class="btn cc-filter-btn rounded-pill px-4 filter-status shadow-sm"
-                        data-status="Resolved">Resolved</button>
-                </div>
-                <button class="btn border rounded-pill px-4 text-danger fw-medium shadow-sm cc-clear-btn"
-                    id="clearFiltersBtn">
-                    <i class="bi bi-x-circle me-1"></i>Clear Filters
-                </button>
-            </div>
-
-            <div class="row g-4" id="issuesContainer">
-                <!-- Data injected by JS -->
-            </div>
-
-            <!-- Empty State -->
-            <div id="noIssuesMessage" class="text-center py-5 d-none">
-                <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm mb-4"
-                    style="width: 100px; height: 100px;">
-                    <i class="bi bi-search display-4 text-muted opacity-50"></i>
-                </div>
-                <h3 class="fw-bold text-dark">No issues found</h3>
-                <p class="text-muted">Try adjusting your search or filter criteria.</p>
-                <button class="btn border rounded-pill px-4 mt-2 text-danger fw-medium shadow-sm cc-clear-btn"
-                    id="emptyStateClearFiltersBtn" onclick="document.getElementById('clearFiltersBtn').click();">
-                    Clear Filters
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white pt-5 pb-4 cc-footer mt-auto">
-        <div class="container">
-            <div class="row gy-4">
-                <div class="col-lg-4 col-md-6">
-                    <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
-                        <i class="bi bi-buildings text-primary me-2"></i>Community Connect
-                    </a>
-                    <p class="text-white-50">Empowering citizens to build better, cleaner, and safer neighborhoods
-                        through active civic engagement.</p>
-                </div>
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h5 class="fw-bold mb-3">Links</h5>
-                    <ul class="list-unstyled flex-column d-flex gap-2">
-                        <li><a href="index.html" class="text-white-50 text-decoration-none cc-footer-link">Home</a></li>
-                        <li><a href="about.html" class="text-white-50 text-decoration-none cc-footer-link">About Us</a>
-                        </li>
-                        <li><a href="contact.html" class="text-white-50 text-decoration-none cc-footer-link">Contact</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h5 class="fw-bold mb-3">Action</h5>
-                    <ul class="list-unstyled flex-column d-flex gap-2">
-                        <li><a href="report.html" class="text-white-50 text-decoration-none cc-footer-link">Report
-                                Issue</a></li>
-                        <li><a href="issues.html" class="text-white-50 text-decoration-none cc-footer-link">View
-                                Issues</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="fw-bold mb-3">Connect With Us</h5>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="cc-social-link"><i class="bi bi-facebook fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-twitter-x fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-instagram fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-linkedin fs-5"></i></a>
+                    <div class="col-md-5 col-lg-3">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-light border-0 text-muted"><i
+                                    class="bi bi-funnel-fill"></i></span>
+                            <select id="categoryFilter" class="form-select bg-light border-0 fs-6">
+                                <option value="All">All Categories</option>
+                                <option value="Garbage">Garbage Overflow</option>
+                                <option value="Water">Water Leakage</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Electricity">Electricity</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
             </div>
-            <hr class="border-secondary my-4">
-            <div class="text-center text-white-50"><small>&copy; 2026 Community Connect. All rights reserved.</small>
+        </section>
+
+        <!-- Issues Display -->
+        <section class="py-5 mb-5 min-vh-50">
+            <div class="container">
+                <!-- Status Filters -->
+                <div class="d-flex flex-wrap gap-3 mb-4 align-items-center justify-content-between reveal">
+                    <div class="d-flex flex-wrap gap-2" id="statusFilterContainer">
+                        <button class="btn cc-filter-btn rounded-pill px-4 filter-status active shadow-sm"
+                            data-status="All">All Issues</button>
+                        <button class="btn cc-filter-btn rounded-pill px-4 filter-status shadow-sm"
+                            data-status="Pending">Pending</button>
+                        <button class="btn cc-filter-btn rounded-pill px-4 filter-status shadow-sm"
+                            data-status="In Progress">In Progress</button>
+                        <button class="btn cc-filter-btn rounded-pill px-4 filter-status shadow-sm"
+                            data-status="Resolved">Resolved</button>
+                    </div>
+                    <button class="btn border rounded-pill px-4 text-danger fw-medium shadow-sm cc-clear-btn"
+                        id="clearFiltersBtn">
+                        <i class="bi bi-x-circle me-1"></i>Clear Filters
+                    </button>
+                </div>
+
+                <div class="row g-4" id="issuesContainer">
+                    <!-- Data injected by JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="noIssuesMessage" class="text-center py-5 d-none">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm mb-4"
+                        style="width: 100px; height: 100px;">
+                        <i class="bi bi-search display-4 text-muted opacity-50"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark">No issues found</h3>
+                    <p class="text-muted">Try adjusting your search or filter criteria.</p>
+                    <button class="btn border rounded-pill px-4 mt-2 text-danger fw-medium shadow-sm cc-clear-btn"
+                        id="emptyStateClearFiltersBtn" onclick="document.getElementById('clearFiltersBtn').click();">
+                        Clear Filters
+                    </button>
+                </div>
             </div>
-        </div>
-    </footer>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white pt-5 pb-4 cc-footer mt-auto">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-4 col-md-6">
+                        <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
+                            <i class="bi bi-buildings text-primary me-2"></i>Community Connect
+                        </a>
+                        <p class="text-white-50">Empowering citizens to build better, cleaner, and safer neighborhoods
+                            through active civic engagement.</p>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h5 class="fw-bold mb-3">Links</h5>
+                        <ul class="list-unstyled flex-column d-flex gap-2">
+                            <li><a href="index.html" class="text-white-50 text-decoration-none cc-footer-link">Home</a>
+                            </li>
+                            <li><a href="about.html" class="text-white-50 text-decoration-none cc-footer-link">About
+                                    Us</a>
+                            </li>
+                            <li><a href="contact.html"
+                                    class="text-white-50 text-decoration-none cc-footer-link">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h5 class="fw-bold mb-3">Action</h5>
+                        <ul class="list-unstyled flex-column d-flex gap-2">
+                            <li><a href="report.html" class="text-white-50 text-decoration-none cc-footer-link">Report
+                                    Issue</a></li>
+                            <li><a href="issues.html" class="text-white-50 text-decoration-none cc-footer-link">View
+                                    Issues</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <h5 class="fw-bold mb-3">Connect With Us</h5>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="cc-social-link"><i class="bi bi-facebook fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-twitter-x fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-instagram fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-linkedin fs-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="border-secondary my-4">
+                <div class="text-center text-white-50"><small>&copy; 2026 Community Connect. All rights
+                        reserved.</small>
+                </div>
+            </div>
+        </footer>
+
+    </div> <!-- End Page Transition Wrapper -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>

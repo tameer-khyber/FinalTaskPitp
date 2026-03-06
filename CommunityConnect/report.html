@@ -45,159 +45,173 @@
         </div>
     </nav>
 
-    <!-- Page Header -->
-    <section class="bg-white py-5 cc-page-header border-bottom">
-        <div class="container text-center pt-4">
-            <h1 class="fw-bold mb-3">Report a Civic Issue</h1>
-            <p class="lead text-muted max-w-700 mx-auto">Help us keep the community clean and safe. Provide details
-                about the issue below so authorities can take prompt action.</p>
-        </div>
-    </section>
+    <!-- Page Transition Wrapper -->
+    <div id="cc-page-transition-wrapper" class="cc-page-transition-wrapper">
 
-    <!-- Report Form Section -->
-    <section class="py-5 mb-5 cc-form-section position-relative overflow-hidden">
-        <!-- Floating Background Icons -->
-        <div class="cc-floating-icons-container pe-none" aria-hidden="true">
-            <i class="bi bi-trash-fill cc-floating-icon icon-float-1 text-primary"></i>
-            <i class="bi bi-droplet-fill cc-floating-icon icon-float-2 text-primary"></i>
-            <i class="bi bi-cone-striped cc-floating-icon icon-float-3 text-primary"></i>
-            <i class="bi bi-lightning-fill cc-floating-icon icon-float-4 text-primary"></i>
-            <i class="bi bi-tree-fill cc-floating-icon icon-float-5 text-primary"></i>
-            <i class="bi bi-tools cc-floating-icon icon-float-6 text-primary"></i>
-            <i class="bi bi-recycle cc-floating-icon icon-float-7 text-primary"></i>
-        </div>
+        <!-- Page Header -->
+        <section class="bg-white py-5 cc-page-header border-bottom">
+            <div class="container text-center pt-4">
+                <h1 class="fw-bold mb-3">Report a Civic Issue</h1>
+                <p class="lead text-muted max-w-700 mx-auto">Help us keep the community clean and safe. Provide details
+                    about the issue below so authorities can take prompt action.</p>
+            </div>
+        </section>
 
-        <div class="container position-relative" style="z-index: 10;">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden cc-form-container">
-                        <div class="card-body p-4 p-md-5">
-                            <div id="reportAlerts"></div>
-                            <form id="reportForm">
-                                <div class="row g-4">
-                                    <div class="col-md-12">
-                                        <label for="issueTitle" class="form-label fw-bold">Issue Title <span
-                                                class="text-danger">*</span></label>
-                                        <input type="text" class="form-control form-control-lg bg-light border-0 px-4"
-                                            id="issueTitle" placeholder="e.g. Broken Streetlight on Main St" required>
-                                    </div>
+        <!-- Report Form Section -->
+        <section class="py-5 mb-5 cc-form-section position-relative overflow-hidden">
+            <!-- Floating Background Icons -->
+            <div class="cc-floating-icons-container pe-none" aria-hidden="true">
+                <i class="bi bi-trash-fill cc-floating-icon icon-float-1 text-primary"></i>
+                <i class="bi bi-droplet-fill cc-floating-icon icon-float-2 text-primary"></i>
+                <i class="bi bi-cone-striped cc-floating-icon icon-float-3 text-primary"></i>
+                <i class="bi bi-lightning-fill cc-floating-icon icon-float-4 text-primary"></i>
+                <i class="bi bi-tree-fill cc-floating-icon icon-float-5 text-primary"></i>
+                <i class="bi bi-tools cc-floating-icon icon-float-6 text-primary"></i>
+                <i class="bi bi-recycle cc-floating-icon icon-float-7 text-primary"></i>
+            </div>
 
-                                    <div class="col-md-6">
-                                        <label for="issueCategory" class="form-label fw-bold">Category <span
-                                                class="text-danger">*</span></label>
-                                        <select class="form-select form-select-lg bg-light border-0 px-4"
-                                            id="issueCategory" required>
-                                            <option value="" selected disabled>Select a category...</option>
-                                            <option value="Garbage">Garbage Overflow</option>
-                                            <option value="Water">Water Leakage</option>
-                                            <option value="Infrastructure">Road Damage / Infrastructure</option>
-                                            <option value="Electricity">Broken Streetlights / Electricity</option>
-                                            <option value="Other">Other</option>
-                                        </select>
-                                    </div>
+            <div class="container position-relative" style="z-index: 10;">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden cc-form-container">
+                            <div class="card-body p-4 p-md-5">
+                                <div id="reportAlerts"></div>
+                                <form id="reportForm">
+                                    <div class="row g-4">
+                                        <div class="col-md-12">
+                                            <label for="issueTitle" class="form-label fw-bold">Issue Title <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text"
+                                                class="form-control form-control-lg bg-light border-0 px-4"
+                                                id="issueTitle" placeholder="e.g. Broken Streetlight on Main St"
+                                                required>
+                                        </div>
 
-                                    <div class="col-md-6">
-                                        <label for="issueLocation" class="form-label fw-bold">Location <span
-                                                class="text-danger">*</span></label>
-                                        <div class="input-group">
-                                            <span class="input-group-text bg-light border-0 text-muted"><i
-                                                    class="bi bi-geo-alt-fill"></i></span>
-                                            <input type="text" class="form-control form-control-lg bg-light border-0"
-                                                id="issueLocation" placeholder="Address or Landmark" required>
+                                        <div class="col-md-6">
+                                            <label for="issueCategory" class="form-label fw-bold">Category <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-select form-select-lg bg-light border-0 px-4"
+                                                id="issueCategory" required>
+                                                <option value="" selected disabled>Select a category...</option>
+                                                <option value="Garbage">Garbage Overflow</option>
+                                                <option value="Water">Water Leakage</option>
+                                                <option value="Infrastructure">Road Damage / Infrastructure</option>
+                                                <option value="Electricity">Broken Streetlights / Electricity</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="issueLocation" class="form-label fw-bold">Location <span
+                                                    class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light border-0 text-muted"><i
+                                                        class="bi bi-geo-alt-fill"></i></span>
+                                                <input type="text"
+                                                    class="form-control form-control-lg bg-light border-0"
+                                                    id="issueLocation" placeholder="Address or Landmark" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label for="submitterName" class="form-label fw-bold">Your Name <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text"
+                                                class="form-control form-control-lg bg-light border-0 px-4"
+                                                id="submitterName" placeholder="Full Name" required>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label for="submitterEmail" class="form-label fw-bold">Your Email <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="email"
+                                                class="form-control form-control-lg bg-light border-0 px-4"
+                                                id="submitterEmail" placeholder="email@example.com" required>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label for="issueDescription" class="form-label fw-bold">Description <span
+                                                    class="text-danger">*</span></label>
+                                            <textarea class="form-control bg-light border-0 p-4" id="issueDescription"
+                                                rows="5"
+                                                placeholder="Provide more details about the problem (min 10 characters)..."
+                                                required></textarea>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label for="issuePhoto" class="form-label fw-bold">Upload Photo <span
+                                                    class="text-muted fw-normal">(Optional)</span></label>
+                                            <input class="form-control form-control-lg bg-light border-0" type="file"
+                                                id="issuePhoto" accept="image/*">
+                                        </div>
+
+                                        <div class="col-12 mt-5 text-center">
+                                            <button type="submit"
+                                                class="btn btn-primary btn-lg rounded-pill px-5 py-3 cc-btn-primary w-100 fw-bold">
+                                                Submit Report <i class="bi bi-send ms-2"></i>
+                                            </button>
                                         </div>
                                     </div>
-
-                                    <div class="col-md-12">
-                                        <label for="submitterName" class="form-label fw-bold">Your Name <span
-                                                class="text-danger">*</span></label>
-                                        <input type="text" class="form-control form-control-lg bg-light border-0 px-4"
-                                            id="submitterName" placeholder="Full Name" required>
-                                    </div>
-
-                                    <div class="col-md-12">
-                                        <label for="submitterEmail" class="form-label fw-bold">Your Email <span
-                                                class="text-danger">*</span></label>
-                                        <input type="email" class="form-control form-control-lg bg-light border-0 px-4"
-                                            id="submitterEmail" placeholder="email@example.com" required>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <label for="issueDescription" class="form-label fw-bold">Description <span
-                                                class="text-danger">*</span></label>
-                                        <textarea class="form-control bg-light border-0 p-4" id="issueDescription"
-                                            rows="5"
-                                            placeholder="Provide more details about the problem (min 10 characters)..."
-                                            required></textarea>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <label for="issuePhoto" class="form-label fw-bold">Upload Photo <span
-                                                class="text-muted fw-normal">(Optional)</span></label>
-                                        <input class="form-control form-control-lg bg-light border-0" type="file"
-                                            id="issuePhoto" accept="image/*">
-                                    </div>
-
-                                    <div class="col-12 mt-5 text-center">
-                                        <button type="submit"
-                                            class="btn btn-primary btn-lg rounded-pill px-5 py-3 cc-btn-primary w-100 fw-bold">
-                                            Submit Report <i class="bi bi-send ms-2"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white pt-5 pb-4 cc-footer">
-        <div class="container">
-            <div class="row gy-4">
-                <div class="col-lg-4 col-md-6">
-                    <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
-                        <i class="bi bi-buildings text-primary me-2"></i>Community Connect
-                    </a>
-                    <p class="text-white-50">Empowering citizens to build better, cleaner, and safer neighborhoods
-                        through active civic engagement.</p>
-                </div>
-                <!-- ... Footer links same as index ... -->
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h5 class="fw-bold mb-3">Links</h5>
-                    <ul class="list-unstyled flex-column d-flex gap-2">
-                        <li><a href="index.html" class="text-white-50 text-decoration-none cc-footer-link">Home</a></li>
-                        <li><a href="about.html" class="text-white-50 text-decoration-none cc-footer-link">About Us</a>
-                        </li>
-                        <li><a href="contact.html" class="text-white-50 text-decoration-none cc-footer-link">Contact</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h5 class="fw-bold mb-3">Action</h5>
-                    <ul class="list-unstyled flex-column d-flex gap-2">
-                        <li><a href="report.html" class="text-white-50 text-decoration-none cc-footer-link">Report
-                                Issue</a></li>
-                        <li><a href="issues.html" class="text-white-50 text-decoration-none cc-footer-link">View
-                                Issues</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="fw-bold mb-3">Connect With Us</h5>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="cc-social-link"><i class="bi bi-facebook fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-twitter-x fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-instagram fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-linkedin fs-5"></i></a>
+        <!-- Footer -->
+        <footer class="bg-dark text-white pt-5 pb-4 cc-footer">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-4 col-md-6">
+                        <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
+                            <i class="bi bi-buildings text-primary me-2"></i>Community Connect
+                        </a>
+                        <p class="text-white-50">Empowering citizens to build better, cleaner, and safer neighborhoods
+                            through active civic engagement.</p>
+                    </div>
+                    <!-- ... Footer links same as index ... -->
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h5 class="fw-bold mb-3">Links</h5>
+                        <ul class="list-unstyled flex-column d-flex gap-2">
+                            <li><a href="index.html" class="text-white-50 text-decoration-none cc-footer-link">Home</a>
+                            </li>
+                            <li><a href="about.html" class="text-white-50 text-decoration-none cc-footer-link">About
+                                    Us</a>
+                            </li>
+                            <li><a href="contact.html"
+                                    class="text-white-50 text-decoration-none cc-footer-link">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h5 class="fw-bold mb-3">Action</h5>
+                        <ul class="list-unstyled flex-column d-flex gap-2">
+                            <li><a href="report.html" class="text-white-50 text-decoration-none cc-footer-link">Report
+                                    Issue</a></li>
+                            <li><a href="issues.html" class="text-white-50 text-decoration-none cc-footer-link">View
+                                    Issues</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <h5 class="fw-bold mb-3">Connect With Us</h5>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="cc-social-link"><i class="bi bi-facebook fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-twitter-x fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-instagram fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-linkedin fs-5"></i></a>
+                        </div>
                     </div>
                 </div>
+                <hr class="border-secondary my-4">
+                <div class="text-center text-white-50"><small>&copy; 2026 Community Connect. All rights
+                        reserved.</small>
+                </div>
             </div>
-            <hr class="border-secondary my-4">
-            <div class="text-center text-white-50"><small>&copy; 2026 Community Connect. All rights reserved.</small>
-            </div>
-        </div>
-    </footer>
+        </footer>
+
+    </div> <!-- End Page Transition Wrapper -->
 
     <!-- Report Form Modal -->
     <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">

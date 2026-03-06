@@ -61,191 +61,202 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="cc-hero position-relative d-flex align-items-center">
-        <!-- Abstract Background Shapes -->
-        <div class="cc-hero-shape shape-1"></div>
-        <div class="cc-hero-shape shape-2"></div>
+    <!-- Page Transition Wrapper (Wraps all content below navbar) -->
+    <div id="cc-page-transition-wrapper" class="cc-page-transition-wrapper">
 
-        <div class="container position-relative z-1">
-            <div class="row align-items-center">
-                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0 reveal-left">
-                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 cc-badge-fade-in">
-                        <i class="bi bi-megaphone-fill me-2"></i>Empowering Citizens
-                    </span>
-                    <h1 class="display-4 fw-extrabold text-dark mb-4 cc-hero-title">
-                        Report Civic Issues.<br>
-                        <span class="text-primary">Improve Your City.</span>
-                    </h1>
-                    <p class="lead text-muted mb-5 cc-hero-desc">
-                        A modern platform to quickly report garbage overflow, road damage, water leakage, and ensure
-                        your community's voice is heard by local authorities.
-                    </p>
-                    <div
-                        class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 cc-hero-actions">
-                        <a href="report.html"
-                            class="btn btn-primary btn-lg rounded-pill px-5 py-3 cc-btn-primary shadow">
-                            Submit a Complaint <i class="bi bi-arrow-right ms-2"></i>
+        <!-- Hero Section -->
+        <section class="cc-hero position-relative d-flex align-items-center">
+            <!-- Abstract Background Shapes -->
+            <div class="cc-hero-shape shape-1"></div>
+            <div class="cc-hero-shape shape-2"></div>
+
+            <div class="container position-relative z-1">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0 reveal-left">
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 cc-badge-fade-in">
+                            <i class="bi bi-megaphone-fill me-2"></i>Empowering Citizens
+                        </span>
+                        <h1 class="display-4 fw-extrabold text-dark mb-4 cc-hero-title">
+                            Report Civic Issues.<br>
+                            <span class="text-primary">Improve Your City.</span>
+                        </h1>
+                        <p class="lead text-muted mb-5 cc-hero-desc">
+                            A modern platform to quickly report garbage overflow, road damage, water leakage, and ensure
+                            your community's voice is heard by local authorities.
+                        </p>
+                        <div
+                            class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 cc-hero-actions">
+                            <a href="report.html"
+                                class="btn btn-primary btn-lg rounded-pill px-5 py-3 cc-btn-primary shadow">
+                                Submit a Complaint <i class="bi bi-arrow-right ms-2"></i>
+                            </a>
+                            <a href="issues.html"
+                                class="btn btn-outline-secondary btn-lg rounded-pill px-5 py-3 cc-btn-outline">
+                                View All Issues
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 reveal-right">
+                        <div class="cc-hero-image-wrapper">
+
+
+                            <div class="cc-floating-card cc-float-1 shadow-sm">
+                                <div class="cc-fc-icon bg-success-subtle text-success">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+                                <div class="cc-fc-text">
+                                    <h6 class="fw-bold text-dark">Issue Resolved</h6>
+                                    <small class="text-muted">Streetlight repaired</small>
+                                </div>
+                            </div>
+
+                            <div class="cc-floating-card cc-float-2 shadow-sm">
+                                <div class="cc-fc-icon bg-warning-subtle text-warning">
+                                    <i class="bi bi-cone-striped"></i>
+                                </div>
+                                <div class="cc-fc-text">
+                                    <h6 class="fw-bold text-dark">Active Repair</h6>
+                                    <small class="text-muted">Road patching</small>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="py-5 bg-light position-relative z-2 cc-stats-section">
+            <div class="container mt-n5">
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-4 col-sm-6 reveal delay-100">
+                        <div class="card border-0 shadow-sm rounded-4 text-center h-100 cc-stat-card p-4">
+                            <div class="card-body">
+                                <div class="cc-icon-wrapper bg-primary-subtle text-primary mb-3 mx-auto">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+                                <h2 class="display-5 fw-bold text-dark mb-1 cc-counter" data-target="1245">0</h2>
+                                <p class="text-muted fw-medium mb-0">Total Issues Reported</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6 reveal delay-200">
+                        <div class="card border-0 shadow-sm rounded-4 text-center h-100 cc-stat-card p-4">
+                            <div class="card-body">
+                                <div class="cc-icon-wrapper bg-warning-subtle text-warning mb-3 mx-auto">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </div>
+                                <h2 class="display-5 fw-bold text-dark mb-1 cc-counter" data-target="432">0</h2>
+                                <p class="text-muted fw-medium mb-0">Pending Resolution</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6 reveal delay-300">
+                        <div class="card border-0 shadow-sm rounded-4 text-center h-100 cc-stat-card p-4">
+                            <div class="card-body">
+                                <div class="cc-icon-wrapper bg-success-subtle text-success mb-3 mx-auto">
+                                    <i class="bi bi-check2-all"></i>
+                                </div>
+                                <h2 class="display-5 fw-bold text-dark mb-1 cc-counter" data-target="813">0</h2>
+                                <p class="text-muted fw-medium mb-0">Issues Resolved</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works (Brief on Homepage) -->
+        <section class="py-5 my-md-5">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-4 reveal">How It Works</h2>
+                <div class="row g-4 pt-4">
+                    <div class="col-md-4 reveal delay-100">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center cc-stat-card">
+                            <div class="display-4 text-primary mb-3 opacity-50">01</div>
+                            <h4 class="fw-bold h5">Spot an Issue</h4>
+                            <p class="text-muted">Find a civic problem like broken streetlights, potholes, or
+                                uncollected
+                                garbage in your area.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal delay-200">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center cc-stat-card">
+                            <div class="display-4 text-primary mb-3 opacity-50">02</div>
+                            <h4 class="fw-bold h5">Report It</h4>
+                            <p class="text-muted">Submit a quick report through our platform with location details and
+                                an
+                                optional photo.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal delay-300">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center cc-stat-card">
+                            <div class="display-4 text-primary mb-3 opacity-50">03</div>
+                            <h4 class="fw-bold h5">Track Progress</h4>
+                            <p class="text-muted">Authorities take over, and you can track the status of your report
+                                until
+                                it gets resolved.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white pt-5 pb-4 cc-footer">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-4 col-md-6">
+                        <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
+                            <i class="bi bi-buildings text-primary me-2"></i>Community Connect
                         </a>
-                        <a href="issues.html"
-                            class="btn btn-outline-secondary btn-lg rounded-pill px-5 py-3 cc-btn-outline">
-                            View All Issues
-                        </a>
+                        <p class="text-white-50">
+                            Empowering citizens to build better, cleaner, and safer neighborhoods through active civic
+                            engagement and transparent reporting.
+                        </p>
                     </div>
-                </div>
-                <div class="col-lg-6 reveal-right">
-                    <div class="cc-hero-image-wrapper">
-
-
-                        <div class="cc-floating-card cc-float-1 shadow-sm">
-                            <div class="cc-fc-icon bg-success-subtle text-success">
-                                <i class="bi bi-check-circle-fill"></i>
-                            </div>
-                            <div class="cc-fc-text">
-                                <h6 class="fw-bold text-dark">Issue Resolved</h6>
-                                <small class="text-muted">Streetlight repaired</small>
-                            </div>
-                        </div>
-
-                        <div class="cc-floating-card cc-float-2 shadow-sm">
-                            <div class="cc-fc-icon bg-warning-subtle text-warning">
-                                <i class="bi bi-cone-striped"></i>
-                            </div>
-                            <div class="cc-fc-text">
-                                <h6 class="fw-bold text-dark">Active Repair</h6>
-                                <small class="text-muted">Road patching</small>
-                            </div>
-                        </div>
-
-
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h5 class="fw-bold mb-3">Links</h5>
+                        <ul class="list-unstyled flex-column d-flex gap-2">
+                            <li><a href="index.html" class="text-white-50 text-decoration-none cc-footer-link">Home</a>
+                            </li>
+                            <li><a href="about.html" class="text-white-50 text-decoration-none cc-footer-link">About
+                                    Us</a>
+                            </li>
+                            <li><a href="contact.html"
+                                    class="text-white-50 text-decoration-none cc-footer-link">Contact</a>
+                            </li>
+                        </ul>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Statistics Section -->
-    <section class="py-5 bg-light position-relative z-2 cc-stats-section">
-        <div class="container mt-n5">
-            <div class="row g-4 justify-content-center">
-                <div class="col-md-4 col-sm-6 reveal delay-100">
-                    <div class="card border-0 shadow-sm rounded-4 text-center h-100 cc-stat-card p-4">
-                        <div class="card-body">
-                            <div class="cc-icon-wrapper bg-primary-subtle text-primary mb-3 mx-auto">
-                                <i class="bi bi-file-earmark-text"></i>
-                            </div>
-                            <h2 class="display-5 fw-bold text-dark mb-1 cc-counter" data-target="1245">0</h2>
-                            <p class="text-muted fw-medium mb-0">Total Issues Reported</p>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h5 class="fw-bold mb-3">Action</h5>
+                        <ul class="list-unstyled flex-column d-flex gap-2">
+                            <li><a href="report.html" class="text-white-50 text-decoration-none cc-footer-link">Report
+                                    Issue</a></li>
+                            <li><a href="issues.html" class="text-white-50 text-decoration-none cc-footer-link">View
+                                    Issues</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <h5 class="fw-bold mb-3">Connect With Us</h5>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="cc-social-link"><i class="bi bi-facebook fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-twitter-x fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-instagram fs-5"></i></a>
+                            <a href="#" class="cc-social-link"><i class="bi bi-linkedin fs-5"></i></a>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 col-sm-6 reveal delay-200">
-                    <div class="card border-0 shadow-sm rounded-4 text-center h-100 cc-stat-card p-4">
-                        <div class="card-body">
-                            <div class="cc-icon-wrapper bg-warning-subtle text-warning mb-3 mx-auto">
-                                <i class="bi bi-hourglass-split"></i>
-                            </div>
-                            <h2 class="display-5 fw-bold text-dark mb-1 cc-counter" data-target="432">0</h2>
-                            <p class="text-muted fw-medium mb-0">Pending Resolution</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 reveal delay-300">
-                    <div class="card border-0 shadow-sm rounded-4 text-center h-100 cc-stat-card p-4">
-                        <div class="card-body">
-                            <div class="cc-icon-wrapper bg-success-subtle text-success mb-3 mx-auto">
-                                <i class="bi bi-check2-all"></i>
-                            </div>
-                            <h2 class="display-5 fw-bold text-dark mb-1 cc-counter" data-target="813">0</h2>
-                            <p class="text-muted fw-medium mb-0">Issues Resolved</p>
-                        </div>
-                    </div>
+                <hr class="border-secondary my-4">
+                <div class="text-center text-white-50">
+                    <small>&copy; 2026 Community Connect. All rights reserved.</small>
                 </div>
             </div>
-        </div>
-    </section>
+        </footer>
 
-    <!-- How It Works (Brief on Homepage) -->
-    <section class="py-5 my-md-5">
-        <div class="container text-center">
-            <h2 class="fw-bold mb-4 reveal">How It Works</h2>
-            <div class="row g-4 pt-4">
-                <div class="col-md-4 reveal delay-100">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center cc-stat-card">
-                        <div class="display-4 text-primary mb-3 opacity-50">01</div>
-                        <h4 class="fw-bold h5">Spot an Issue</h4>
-                        <p class="text-muted">Find a civic problem like broken streetlights, potholes, or uncollected
-                            garbage in your area.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal delay-200">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center cc-stat-card">
-                        <div class="display-4 text-primary mb-3 opacity-50">02</div>
-                        <h4 class="fw-bold h5">Report It</h4>
-                        <p class="text-muted">Submit a quick report through our platform with location details and an
-                            optional photo.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal delay-300">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center cc-stat-card">
-                        <div class="display-4 text-primary mb-3 opacity-50">03</div>
-                        <h4 class="fw-bold h5">Track Progress</h4>
-                        <p class="text-muted">Authorities take over, and you can track the status of your report until
-                            it gets resolved.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white pt-5 pb-4 cc-footer">
-        <div class="container">
-            <div class="row gy-4">
-                <div class="col-lg-4 col-md-6">
-                    <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
-                        <i class="bi bi-buildings text-primary me-2"></i>Community Connect
-                    </a>
-                    <p class="text-white-50">
-                        Empowering citizens to build better, cleaner, and safer neighborhoods through active civic
-                        engagement and transparent reporting.
-                    </p>
-                </div>
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h5 class="fw-bold mb-3">Links</h5>
-                    <ul class="list-unstyled flex-column d-flex gap-2">
-                        <li><a href="index.html" class="text-white-50 text-decoration-none cc-footer-link">Home</a></li>
-                        <li><a href="about.html" class="text-white-50 text-decoration-none cc-footer-link">About Us</a>
-                        </li>
-                        <li><a href="contact.html" class="text-white-50 text-decoration-none cc-footer-link">Contact</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-lg-2 col-md-3 col-6">
-                    <h5 class="fw-bold mb-3">Action</h5>
-                    <ul class="list-unstyled flex-column d-flex gap-2">
-                        <li><a href="report.html" class="text-white-50 text-decoration-none cc-footer-link">Report
-                                Issue</a></li>
-                        <li><a href="issues.html" class="text-white-50 text-decoration-none cc-footer-link">View
-                                Issues</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="fw-bold mb-3">Connect With Us</h5>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="cc-social-link"><i class="bi bi-facebook fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-twitter-x fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-instagram fs-5"></i></a>
-                        <a href="#" class="cc-social-link"><i class="bi bi-linkedin fs-5"></i></a>
-                    </div>
-                </div>
-            </div>
-            <hr class="border-secondary my-4">
-            <div class="text-center text-white-50">
-                <small>&copy; 2026 Community Connect. All rights reserved.</small>
-            </div>
-        </div>
-    </footer>
+    </div> <!-- End Page Transition Wrapper -->
 
     <!-- Bootstrap JS Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
