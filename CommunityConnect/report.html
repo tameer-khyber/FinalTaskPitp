@@ -278,6 +278,22 @@
                     </ul>
                 `;
             } else {
+                // Save to LocalStorage using main.js logic!
+                if (typeof saveIssue === 'function') {
+                    const newIssue = {
+                        id: Date.now(),
+                        title: title,
+                        category: category,
+                        location: location,
+                        name: name,
+                        email: email,
+                        description: description,
+                        status: 'Pending',
+                        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                    };
+                    saveIssue(newIssue);
+                }
+
                 // Success State
                 modalTitle.textContent = "Report Submitted Successfully!";
                 modalTitle.className = "modal-title fw-bold text-success";

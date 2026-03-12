@@ -3,7 +3,15 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Navbar Scroll Effect
+    // 1. Initial Data Setup For Homepage
+    if (typeof updateHomepageStats === 'function') {
+        updateHomepageStats();
+    }
+    if (typeof renderRecentIssues === 'function') {
+        renderRecentIssues();
+    }
+
+    // 2. Navbar Scroll Effect
     const navbar = document.querySelector('.cc-navbar');
     if (navbar) {
         window.addEventListener('scroll', () => {
@@ -15,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Animated Counter for Statistics (Homepage)
+    // 3. Animated Counter for Statistics (Homepage)
     const counters = document.querySelectorAll('.cc-counter');
     const speed = 200; // The lower the slower
 
@@ -31,8 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    counter.innerText = '0'; // Reset counter text before animating
+
                     const updateCount = () => {
-                        const target = +counter.getAttribute('data-target');
                         const count = +counter.innerText;
 
                         // Lower inc to slow and higher to speed up
@@ -113,6 +123,80 @@ const dummyIssues = [
     { id: 8, title: 'Leaking fire hydrant', category: 'Water', location: 'Pine Ave', status: 'Resolved', date: 'Sep 28, 2026' }
 ];
 
+function getIssues() {
+    const data = localStorage.getItem('cc-issues');
+    if (data) {
+        return JSON.parse(data);
+    }
+    // Fallback to dummy issues on first load to make it look active
+    localStorage.setItem('cc-issues', JSON.stringify(dummyIssues));
+    return dummyIssues;
+}
+
+function saveIssue(issue) {
+    const issues = getIssues();
+    issues.unshift(issue); // Add new issue to the top
+    localStorage.setItem('cc-issues', JSON.stringify(issues));
+}
+
+function updateHomepageStats() {
+    const issues = getIssues();
+    const totalCount = issues.length;
+    const pendingCount = issues.filter(i => i.status === 'Pending' || i.status === 'In Progress').length;
+    const resolvedCount = issues.filter(i => i.status === 'Resolved').length;
+
+    const statTotal = document.getElementById('stat-total');
+    const statPending = document.getElementById('stat-pending');
+    const statResolved = document.getElementById('stat-resolved');
+
+    if (statTotal) statTotal.setAttribute('data-target', totalCount);
+    if (statPending) statPending.setAttribute('data-target', pendingCount);
+    if (statResolved) statResolved.setAttribute('data-target', resolvedCount);
+}
+
+function renderRecentIssues() {
+    const container = document.getElementById('recentIssuesContainer');
+    if (!container) return; // Only runs on pages with the recent container
+
+    // Get latest 3 issues
+    const issues = getIssues().slice(0, 3);
+    container.innerHTML = '';
+
+    if (issues.length === 0) {
+        container.innerHTML = '<div class="col-12 text-center text-muted py-4">No recent issues reported.</div>';
+        return;
+    }
+
+    issues.forEach(issue => {
+        const cardHTML = `
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 cc-stat-card transition-all">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge ${getStatusBadgeClass(issue.status)} rounded-pill px-3 py-2 fw-medium">
+                                ${issue.status}
+                            </span>
+                            <small class="text-muted fw-medium">${issue.date}</small>
+                        </div>
+                        <h5 class="fw-bold mb-3 flex-grow-1">${issue.title}</h5>
+                        
+                        <div class="d-flex align-items-center mb-2 text-muted small">
+                            <i class="bi ${getCategoryIcon(issue.category)} me-2"></i>
+                            <span class="fw-medium">${issue.category}</span>
+                        </div>
+                        
+                        <div class="d-flex align-items-center text-muted small">
+                            <i class="bi bi-geo-alt-fill me-2"></i>
+                            <span>${issue.location}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHTML);
+    });
+}
+
 function getStatusBadgeClass(status) {
     switch (status) {
         case 'Pending': return 'bg-danger-subtle text-danger';
@@ -184,15 +268,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentStatus = 'All';
 
     if (searchInput && categoryFilter) {
-        // Initial Render
-        renderIssues(dummyIssues);
+        // Initial Render dynamically getting issues
+        let allIssues = getIssues();
+        renderIssues(allIssues);
 
         // Filter logic
         const filterIssues = () => {
             const searchTerm = searchInput.value.toLowerCase();
             const category = categoryFilter.value;
 
-            const filtered = dummyIssues.filter(issue => {
+            const filtered = allIssues.filter(issue => {
                 const matchesSearch = issue.title.toLowerCase().includes(searchTerm) ||
                     issue.location.toLowerCase().includes(searchTerm);
                 const matchesCategory = category === 'All' || issue.category === category;
@@ -429,10 +514,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 wrapper.classList.remove('active');
                 wrapper.classList.add('exit');
 
-                // Wait for the CSS transition (0.4s) before actually navigating
+                // Wait for the CSS transition (0.2s) before actually navigating
                 setTimeout(() => {
                     window.location.href = link.href;
-                }, 400);
+                }, 200);
             }
         });
     });
